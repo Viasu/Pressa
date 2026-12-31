@@ -1,0 +1,12 @@
+/target/
+/phase08-work/
+**/__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.log
