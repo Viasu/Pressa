@@ -1,0 +1,4 @@
+LIBRARY PineZipShell
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

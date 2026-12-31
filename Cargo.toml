@@ -1,0 +1,73 @@
+[package]
+name="pinezip"
+version="0.1.0"
+edition="2024"
+license="GPL-3.0-only"
+[dependencies]
+anyhow="1"
+bytemuck="1"
+encoding_rs="0.8"
+cfb = "0.14"
+roxmltree = "0.21"
+tempfile="3"
+walkdir="2"
+same-file="1"
+serde_json="1"
+crc32fast="1"
+ctrlc="3"
+zip={version="9",default-features=false,features=["deflate-flate2","aes-crypto"]}
+lzma-rust2 = { version = "0.27.0", default-features = false, features = ["std", "encoder", "optimization", "xz", "lzip"] }
+zeroize="1"
+sha2="0.11"
+flate2={version="1",default-features=false,features=["zlib-rs"]}
+rfd="0.18"
+image={version="0.25",default-features=false,features=["png","jpeg","webp","bmp","gif"]}
+tar = { version = "0.4", default-features = false }
+zstd = { version = "0.14.4", default-features = false, features = ["vendored"] }
+sevenz-rust2 = { version = "=0.30.0", default-features = false, features = ["compress","aes256"] }
+aes = "0.9"
+cbc = { version = "0.2", default-features = false }
+getrandom = "0.4"
+hmac = "0.13"
+pbkdf2 = { version = "0.13", default-features = false, features = ["hmac"] }
+[profile.dev]
+debug=0
+
+[dependencies.rayon]
+version='1.12'
+
+[target.'cfg(windows)'.dependencies]
+bzip2 = "0.6.1"
+lz4_flex = "0.13.1"
+windows-legacy = { package="windows", version = "0.52", features = ["Win32_Foundation","Win32_System_Com","Win32_System_Ole","Win32_UI_Shell","Win32_UI_Input_KeyboardAndMouse"] }
+windows = { version = "=0.62.2", features = [
+ "Data_Pdf","Foundation","Graphics_DirectX","Graphics_Effects","Graphics_Imaging","Storage_Streams","System","UI_Composition_Desktop",
+ "Win32_System_Registry","Win32_System_DataExchange","Win32_System_Memory","Win32_UI_Controls","Win32_UI_Accessibility","Win32_System_Com","Win32_System_Ole","Win32_System_Variant","Win32_Foundation","Win32_Graphics_Direct2D_Common","Win32_Graphics_Direct3D","Win32_Graphics_Direct3D11",
+ "Win32_Graphics_DirectComposition","Win32_Graphics_DirectWrite","Win32_Graphics_Dwm",
+ "Win32_Graphics_Dxgi_Common","Win32_Graphics_Gdi","Win32_System_LibraryLoader",
+ "Win32_System_WinRT","Win32_System_WinRT_Composition","Win32_System_WinRT_Graphics_Direct2D",
+ "Win32_UI_HiDpi","Win32_UI_Input_Ime","Win32_UI_Input_KeyboardAndMouse","Win32_UI_WindowsAndMessaging","Win32_UI_Shell"
+] }
+
+windows-core = "=0.62.2"
+smooth-compose = { path="smooth-ui/compose" }
+smooth-motion = { path="smooth-ui/motion" }
+smooth-shapes = { path="smooth-ui/shapes" }
+blake2s_simd = "1"
+libloading="0.8"
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem","Win32_Security","Win32_Security_Credentials","Win32_System_JobObjects","Win32_System_Threading","Win32_System_LibraryLoader","Win32_Security_Authorization","Win32_Security_Isolation","Win32_System_Com","Win32_System_IO","Win32_System_Pipes","Win32_System_Registry","Win32_System_SystemInformation","Win32_System_WindowsProgramming","Win32_UI_HiDpi","Win32_UI_Shell"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-legacy = { package="windows", version = "0.52", features = ["Win32_System_SystemServices","Win32_Graphics_Gdi","Win32_System_Com_StructuredStorage"] }
+windows-sys = { version = "0.61", features = ["Win32_Networking_WinSock","Win32_Networking_WinHttp"] }
+
+[[bin]]
+name="pinezip"
+path="smooth-ui/src/main.rs"
+test=false
+
+[features]
+defender-qa = []
